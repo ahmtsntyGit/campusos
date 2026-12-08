@@ -27,6 +27,28 @@ function useToast() {
 
 const SEASON_LABEL = { winter: 'Kış', summer: 'Yaz' }
 
+// Kaydırma sürerken <html>'e is-scrolling sınıfı ekler (CSS hover efektlerini kapatır)
+function useScrollingClass() {
+  useEffect(() => {
+    const root = document.documentElement
+    let timer
+    const onScroll = () => {
+      if (!timer) root.classList.add('is-scrolling')
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        root.classList.remove('is-scrolling')
+        timer = null
+      }, 150)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      clearTimeout(timer)
+      root.classList.remove('is-scrolling')
+    }
+  }, [])
+}
+
 export default function App() {
   const [scenarioKey, setScenarioKey] = useState('A')
   const [season, setSeason] = useState(SCENARIOS.A.defaultSeason)
@@ -40,6 +62,7 @@ export default function App() {
   const [zone, setZone] = useState('ALL')
   const [onlyFree, setOnlyFree] = useState(false)
   const [toast, showToast] = useToast()
+  useScrollingClass()
 
   const scenario = SCENARIOS[scenarioKey]
   const sim = useMemo(

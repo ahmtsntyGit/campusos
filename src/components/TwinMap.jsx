@@ -38,7 +38,7 @@ export default function TwinMap({ sim, counts, onParkingClick }) {
   const gate = trafficLevel(sim.congestion)
   const link = trafficLevel(sim.congestion * 0.8)
   const ramp = trafficLevel(sim.congestion * 0.6)
-  // Harita ekranda değilken sürekli animasyonlar durur (kaydırma performansı)
+  // Harita ekranda değilken nabız animasyonu durur (kaydırma performansı)
   const mapRef = useRef(null)
   const inView = useInView(mapRef)
 
@@ -61,7 +61,7 @@ export default function TwinMap({ sim, counts, onParkingClick }) {
 
         <div
           ref={mapRef}
-          className={`relative bg-[#F2F2F7] rounded-3xl p-4 border border-black/5 overflow-hidden ${inView ? '' : 'anim-paused'}`}
+          className="relative bg-[#F2F2F7] rounded-3xl p-4 border border-black/5 overflow-hidden"
         >
           <svg viewBox="0 0 700 380" className="w-full h-auto select-none" role="img" aria-label="Site ulaşım ve nizamiye darboğaz haritası">
             <defs>

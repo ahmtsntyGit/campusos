@@ -1,18 +1,35 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useSpring, useTransform } from 'motion/react'
 
 const EASE = [0.16, 1, 0.3, 1]
 
-// Kaydırınca yumuşakça beliren blok
-export function Reveal({ children, className = '', delay = 0, as = 'div', ...rest }) {
-  const Tag = motion[as]
+// Kaydırınca yumuşakça beliren blok.
+// CSS geçişi kullanır: tarayıcı animasyonu kompozitörde yürütür, büyük kartlar
+// her karede JS ile yeniden çizilmez (kaydırma takılmasını önler).
+export function Reveal({ children, className = '', delay = 0, as = 'div', style, ...rest }) {
+  const ref = useRef(null)
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShown(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '0px 0px -60px 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const Tag = as
   return (
     <Tag
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, ease: EASE, delay }}
+      ref={ref}
+      className={`reveal ${shown ? 'reveal-in' : ''} ${className}`}
+      style={{ ...style, transitionDelay: delay ? `${delay}s` : undefined }}
       {...rest}
     >
       {children}
