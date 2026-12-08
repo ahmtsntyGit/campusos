@@ -1,4 +1,5 @@
-import { motion } from 'motion/react'
+import { useRef } from 'react'
+import { motion, useInView } from 'motion/react'
 import { SITE, trafficLevel } from '../lib/simulation'
 import { Reveal } from './ui'
 
@@ -37,6 +38,9 @@ export default function TwinMap({ sim, counts, onParkingClick }) {
   const gate = trafficLevel(sim.congestion)
   const link = trafficLevel(sim.congestion * 0.8)
   const ramp = trafficLevel(sim.congestion * 0.6)
+  // Harita ekranda değilken sürekli animasyonlar durur (kaydırma performansı)
+  const mapRef = useRef(null)
+  const inView = useInView(mapRef)
 
   return (
     <Reveal className="lg:col-span-7 apple-card p-6 sm:p-8 flex flex-col justify-between">
@@ -55,7 +59,10 @@ export default function TwinMap({ sim, counts, onParkingClick }) {
           </div>
         </div>
 
-        <div className="relative bg-[#F2F2F7] rounded-3xl p-4 border border-black/5 overflow-hidden">
+        <div
+          ref={mapRef}
+          className={`relative bg-[#F2F2F7] rounded-3xl p-4 border border-black/5 overflow-hidden ${inView ? '' : 'anim-paused'}`}
+        >
           <svg viewBox="0 0 700 380" className="w-full h-auto select-none" role="img" aria-label="Site ulaşım ve nizamiye darboğaz haritası">
             <defs>
               <pattern id="twinGrid" width="35" height="35" patternUnits="userSpaceOnUse">
@@ -94,8 +101,16 @@ export default function TwinMap({ sim, counts, onParkingClick }) {
               cy="200"
               r="24"
               initial={false}
-              animate={{ fill: gate.color, scale: [1, 1.18, 1], opacity: [0.22, 0.12, 0.22] }}
-              transition={{ scale: { duration: 2.5, repeat: Infinity }, opacity: { duration: 2.5, repeat: Infinity } }}
+              animate={
+                inView
+                  ? { fill: gate.color, scale: [1, 1.18, 1], opacity: [0.22, 0.12, 0.22] }
+                  : { fill: gate.color, scale: 1, opacity: 0.22 }
+              }
+              transition={
+                inView
+                  ? { scale: { duration: 2.5, repeat: Infinity }, opacity: { duration: 2.5, repeat: Infinity } }
+                  : { duration: 0.3 }
+              }
               style={{ transformOrigin: '190px 200px' }}
             />
             <motion.circle cx="190" cy="200" r="9" initial={false} animate={{ fill: gate.color }} />
