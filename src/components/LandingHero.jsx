@@ -4,8 +4,11 @@ import { ChevronRight, Flame, Moon, Sun, Wind, Car } from 'lucide-react'
 import { SCENARIOS, SCENARIO_KEYS } from '../data/scenarios'
 import { AnimatedNumber, EASE } from './ui'
 
-const NIGHT = `${import.meta.env.BASE_URL}images/kampus-gece.jpg`
-const TWIN = `${import.meta.env.BASE_URL}images/kampus-dijital-ikiz.jpg`
+const img = (name) => `${import.meta.env.BASE_URL}images/${name}`
+const NIGHT = img('site-gece.jpg')
+const AERIAL = img('site-kus-bakisi.jpg')
+const COURTYARD = img('site-avlu.jpg')
+const STREET = img('site-cadde.jpg')
 
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
@@ -28,8 +31,8 @@ export default function LandingHero({ sim, scenarioKey, customMode, counts, onSc
         <div className="absolute inset-0">
           <img
             src={NIGHT}
-            alt="Akıllı sitenin apartman bloklarının gece görünümü"
-            className="ken-burns w-full h-full object-cover object-[50%_60%]"
+            alt="Akıllı konut sitesinin apartman bloklarının gece aydınlatmalı görünümü"
+            className="ken-burns w-full h-full object-cover object-[50%_45%]"
             fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/25 to-transparent" />
@@ -146,15 +149,37 @@ function Readout({ label, children }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* VİTRİN — gündüz dijital ikiz / gece render geçişi + özellikler      */
+/* VİTRİN — kuş bakışı / avlu / cadde / gece render geçişi + özellikler */
 /* ------------------------------------------------------------------ */
 const VIEWS = {
-  day: { src: TWIN, label: 'GÜNDÜZ • DİJİTAL İKİZ', icon: Sun, alt: 'Akıllı site dijital ikiz paneli, gündüz 3B harita' },
-  night: { src: NIGHT, label: 'GECE • RENDER', icon: Moon, alt: 'Apartman bloklarının gece aydınlatmalı görünümü' },
+  aerial: {
+    src: AERIAL,
+    label: 'KUŞ BAKIŞI',
+    icon: Sun,
+    alt: 'A, B ve C bloklar, ortak avlu ve nizamiye kapısının kuş bakışı gündüz görünümü',
+  },
+  courtyard: {
+    src: COURTYARD,
+    label: 'AVLU',
+    icon: Sun,
+    alt: 'Bloklar arasındaki peyzajlı avlu ve site içi otopark yolunun gündüz görünümü',
+  },
+  street: {
+    src: STREET,
+    label: 'CADDE',
+    icon: Sun,
+    alt: 'Ana caddeden blok cephelerinin ve balkonların gündüz görünümü',
+  },
+  night: {
+    src: NIGHT,
+    label: 'GECE',
+    icon: Moon,
+    alt: 'Apartman bloklarının ve çevre duvarının gece aydınlatmalı görünümü',
+  },
 }
 
 function Showcase({ sim }) {
-  const [view, setView] = useState('day')
+  const [view, setView] = useState('aerial')
   const v = VIEWS[view]
 
   const features = [
@@ -196,7 +221,7 @@ function Showcase({ sim }) {
             </h2>
           </motion.div>
 
-          <div className="flex items-center gap-px rounded-sm overflow-hidden border border-white/15 self-start lg:self-end">
+          <div className="flex flex-wrap items-center gap-px rounded-sm overflow-hidden border border-white/15 self-start lg:self-end">
             {Object.entries(VIEWS).map(([key, item]) => {
               const Icon = item.icon
               const active = key === view
