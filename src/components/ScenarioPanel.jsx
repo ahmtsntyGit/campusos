@@ -106,7 +106,7 @@ export default function ScenarioPanel({ scenarioKey, season, sim, residents, cus
           />
           <div className="flex justify-between text-[10px] text-apple-subtext mt-1">
             <span>Boş (0)</span>
-            <span>Gündüz %25–30 (~55)</span>
+            <span>Gündüz %25–30 (48–58)</span>
             <span>Akşam Tam Dolu (~192)</span>
           </div>
         </div>

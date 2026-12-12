@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Building2, Flame, Moon, ShieldAlert, Snowflake, Wind } from 'lucide-react'
-import { SITE } from '../lib/simulation'
+import { SITE, floorLabel } from '../lib/simulation'
 import { Reveal } from './ui'
 
 // Daire bazlı hibrit iklimlendirme durumları
@@ -103,7 +103,9 @@ export default function BlockView({ sim }) {
                   <div className="space-y-1.5">
                     {FLOORS_TOP_DOWN.map((floor) => (
                       <div key={floor} className="flex items-center gap-1.5">
-                        <span className="w-5 text-[10px] font-semibold text-apple-subtext text-right">{floor}.</span>
+                        <span className="w-5 text-[10px] font-semibold text-apple-subtext text-right" title={floorLabel(floor)}>
+                          {floor === 1 ? 'Z' : `${floor - 1}.`}
+                        </span>
                         <div className="grid grid-cols-4 gap-1.5 flex-1">
                           {flats
                             .filter((f) => f.floor === floor)
@@ -132,8 +134,8 @@ export default function BlockView({ sim }) {
                     ))}
                   </div>
                   <div className="flex justify-between text-[9px] text-apple-subtext mt-2 px-1 pl-7">
-                    <span>← Güney cephe</span>
-                    <span>Kuzey cephe →</span>
+                    <span>← Kuzey cephe</span>
+                    <span>Güney cephe →</span>
                   </div>
                 </div>
               )
@@ -161,7 +163,7 @@ export default function BlockView({ sim }) {
                   </div>
                   <div>
                     <h4 className="text-base font-bold">
-                      {selected.block} Blok • {selected.floor}. Kat
+                      {selected.block} Blok • {floorLabel(selected.floor)} • D{selected.pos}
                     </h4>
                     <p className="text-xs text-apple-subtext">
                       {selected.facade} cephe • {SITE.flatAreaM2} m²
@@ -174,6 +176,10 @@ export default function BlockView({ sim }) {
                   <Row label="İç Sıcaklık">{selected.temp.toFixed(1)}°C</Row>
                   <Row label="Dış Sıcaklık">{sim.tOut.toFixed(1)}°C</Row>
                   <Row label="İnsan Isısı">{((selected.occupants * 100) / 1000).toFixed(1)} kW</Row>
+                  <Row label="Pencere / Güneş Kats.">
+                    {selected.windowM2.toLocaleString('tr-TR')} m² • f={selected.fSolar.toLocaleString('tr-TR')}
+                  </Row>
+                  <Row label="Yol/Egzoz Skoru">{selected.exhaustScore}/5</Row>
                 </div>
                 <div className={`p-3 rounded-2xl text-[11px] font-medium leading-snug ${sm.badge}`}>{sm.message}</div>
               </motion.div>

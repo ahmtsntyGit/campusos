@@ -121,8 +121,11 @@ export default function FacadePanel({ sim, onFreeCooling }) {
               <Line label={`Baz Isıtma İhtiyacı (21°C, ${sim.tOut.toFixed(1)}°C dış)`}>
                 {sim.heatingBaselineKw.toFixed(1)} kW
               </Line>
-              <Line label="İnsan (N×100W) + Cihaz Isısı" green>
-                - <AnimatedNumber value={sim.internalGainKw} decimals={1} /> kW
+              <Line label={`İnsan Vücut Isısı (N×100 W, %${sim.humanSavingPercent.toLocaleString('tr-TR')})`} green>
+                - <AnimatedNumber value={sim.bodyHeatKw} decimals={1} /> kW
+              </Line>
+              <Line label="Aydınlatma + Cihaz Isısı" green>
+                - <AnimatedNumber value={sim.applianceHeatKw} decimals={1} /> kW
               </Line>
               <Line label="Boş Daire Eco-Standby (18°C)" green>
                 - <AnimatedNumber value={sim.ecoSavingKw} decimals={1} /> kW

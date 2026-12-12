@@ -71,8 +71,6 @@ export default function App() {
         residents,
         hour: scenario.hour,
         season,
-        queueCars: scenario.queueCars,
-        congestion: scenario.congestion,
       }),
     [residents, scenario, season],
   )

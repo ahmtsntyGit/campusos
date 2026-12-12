@@ -97,7 +97,7 @@ export default function MetricCards({ sim }) {
           <p className="text-xs text-apple-subtext mt-1">
             {sim.isSummer
               ? 'Yaz: kombi / kalorifer ısıtması devre dışı.'
-              : `Kombi doğalgazı ≈ ${sim.gasM3PerHour.toLocaleString('tr-TR')} m³/saat`}
+              : `Kombi doğalgazı ≈ ${sim.gasM3PerHour.toLocaleString('tr-TR')} m³/saat • İnsan ısısı ${sim.humanGasM3PerHour.toLocaleString('tr-TR')} m³/sa tasarruf`}
           </p>
         </div>
         <div className="mt-6 pt-4 border-t border-black/5 grid grid-cols-2 gap-2 text-xs">

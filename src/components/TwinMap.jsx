@@ -35,9 +35,9 @@ const MODE_FILL = {
 }
 
 export default function TwinMap({ sim, counts, onParkingClick }) {
-  const gate = trafficLevel(sim.congestion)
-  const link = trafficLevel(sim.congestion * 0.8)
-  const ramp = trafficLevel(sim.congestion * 0.6)
+  const gate = trafficLevel(sim.queueCars)
+  const link = trafficLevel(sim.queueCars * 0.8)
+  const ramp = trafficLevel(sim.queueCars * 0.6)
   // Harita ekranda değilken nabız animasyonu durur (kaydırma performansı)
   const mapRef = useRef(null)
   const inView = useInView(mapRef)

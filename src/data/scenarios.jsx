@@ -1,4 +1,5 @@
-// 4. Klimalı sistemin mantık döngüsü — Senaryo A, B, C, D (proje PDF'i)
+// 4. Klimalı sistemin mantık döngüsü — Senaryo A, B, C, D
+// Sakin, trafik ve sıcaklık değerleri Excel "4_Ozet_ve_Grafikler" sayfasından (Yozgat).
 export const SCENARIOS = {
   A: {
     id: 'A',
@@ -10,16 +11,14 @@ export const SCENARIOS = {
     dot: 'bg-apple-red',
     badge: 'Senaryo A • İşe/Okula Çıkış & Eco-Standby (08:15)',
     residents: 48,
-    queueCars: 18,
-    congestion: 85,
     defaultSeason: 'winter',
     parkingTargetFullRatio: 0.3,
     narrative: (
       <>
-        <strong>Senaryo A (Sabah 08:15):</strong> Site çıkış kapısında araç kuyrukları oluşur (Kırmızı), rölanti
-        egzozu tavan yapar. 60 dairenin <strong>~%75'i boşalır</strong>; boş dairelerde klima ve ısıtıcılar{' '}
-        <strong>Eco-Standby</strong> moduna geçer. Kışın ısıtma yalnızca temel konfor koruma (18°C) seviyesinde
-        çalışır.
+        <strong>Senaryo A (Sabah 08:15):</strong> Nizamiyede 48 çıkış + 6 giriş aracıyla kuyruk oluşur (Kırmızı),
+        rölanti egzozu 2.052 g/dk'ya çıkar. Dairelerin <strong>%75'i boşalır (45 daire, 48 sakin)</strong>; boş
+        dairelerde ısıtıcılar <strong>Eco-Standby (18°C)</strong> moduna geçer. Yozgat'ta dış hava −2,0°C iken
+        eko-mod tek başına 29,7 kW ısı tasarrufu sağlar.
       </>
     ),
   },
@@ -32,17 +31,16 @@ export const SCENARIOS = {
     subtitle: 'Durağan Trafik • Güneş/Klima Yükü',
     dot: 'bg-apple-green',
     badge: 'Senaryo B • Durağan Trafik & Güney Cephe Soğutma Yükü (13:30)',
-    residents: 55,
-    queueCars: 2,
-    congestion: 8,
+    residents: 58,
     defaultSeason: 'summer',
     parkingTargetFullRatio: 0.3,
     narrative: (
       <>
-        <strong>Senaryo B (Öğle 13:30):</strong> Trafik normale döner (Yeşil). Yazın güney cepheli dairelerde
-        yüksek güneş ışınımı ve evdeki ~55 sakinin vücut ısısı iç sıcaklığı yükseltir. Dış hava 32°C'nin
-        üzerinde olduğundan sistem <strong>"Pencereleri Kapalı Tutun – Klimalar Aktif (24°C Eko-Mod)"</strong>{' '}
-        uyarısı verir ve toplam kompresör yükünü hesaplar.
+        <strong>Senaryo B (Öğle 13:30):</strong> Trafik normale döner (Yeşil). Yozgat Temmuz öğlesinde dış hava
+        31,4°C'ye, güneş kazancı 72,7 kW zirvesine ulaşır; evdeki 58 sakinin vücut ısısı yükü artırır. Dış hava
+        25°C'nin üzerinde olduğundan sistem{' '}
+        <strong>"Pencereleri Kapalı Tutun – Klimalar Aktif (24°C Eko-Mod)"</strong> uyarısı verir ve toplam
+        kompresör yükünü hesaplar.
       </>
     ),
   },
@@ -55,16 +53,15 @@ export const SCENARIOS = {
     subtitle: 'Eve Dönüş • Maksimum Yük',
     dot: 'bg-apple-red',
     badge: 'Senaryo C • Eve Dönüş Pik Saati & Maksimum Klima/Elektrik Yükü (18:30)',
-    residents: 195,
-    queueCars: 22,
-    congestion: 92,
+    residents: 182,
     defaultSeason: 'summer',
     parkingTargetFullRatio: 0.86,
     narrative: (
       <>
-        <strong>Senaryo C (Akşam 18:30):</strong> Giriş nizamiyesinde tekrar kuyruk (Kırmızı) ve yüksek egzoz
-        oluşur. Dairelerin <strong>%95–100'ü dolar (~195 sakin)</strong>; aydınlatma, mutfak cihazları ve
-        iklimlendirme aynı anda devreye girer. Yolu gören <strong>A Blok alt kat</strong> dairelerinde sistem{' '}
+        <strong>Senaryo C (Akşam 18:30):</strong> Giriş nizamiyesinde 56 araçlık kuyruk (Kırmızı) ve günün en
+        yüksek egzozu oluşur. Dairelerin <strong>%95'i dolar (182 sakin)</strong>; aydınlatma, mutfak cihazları
+        ve iklimlendirme aynı anda devreye girer. Yol/egzoz skoru yüksek <strong>A Blok alt kat</strong> ve{' '}
+        <strong>C Blok güney</strong> dairelerinde sistem{' '}
         <strong>"Pencereleri Açmayın – Klima İç Sirkülasyon Modu Aktif"</strong> uyarısı üretir.
       </>
     ),
@@ -78,15 +75,13 @@ export const SCENARIOS = {
     subtitle: 'Gece Serinletme • Free-Cooling',
     dot: 'bg-apple-blue',
     badge: 'Senaryo D • Gece Termal Denge & Doğal Serinletme (23:30)',
-    residents: 190,
-    queueCars: 0,
-    congestion: 0,
+    residents: 192,
     defaultSeason: 'summer',
     parkingTargetFullRatio: 0.92,
     narrative: (
       <>
-        <strong>Senaryo D (Gece 23:30):</strong> Trafik sıfırlanır (Yeşil), hava kirliliği dağılır ve dış sıcaklık
-        22°C'nin altına düşer. Sistem yaz gecelerinde{' '}
+        <strong>Senaryo D (Gece 23:30):</strong> Trafik neredeyse sıfırlanır (Yeşil), hava kirliliği dağılır ve
+        Yozgat'ta dış sıcaklık 18,2°C'ye düşer. Sistem yaz gecelerinde{' '}
         <strong>"Klima Kompresörlerini Durdurun – Pencereleri %50 Açın"</strong> bildirimi gönderir; 60 daire
         genelinde klima kaynaklı gece elektrik tüketimi sıfırlanır.
       </>
