@@ -55,7 +55,7 @@ export default function Navbar({ clock }) {
           <span className="w-8 h-8 rounded-sm bg-white text-black flex items-center justify-center">
             <Cpu className="w-4 h-4" />
           </span>
-          <span className="font-mono text-[13px] font-semibold tracking-[0.12em]">SİTEOS</span>
+          <span className="font-mono text-[13px] font-semibold tracking-[0.12em] whitespace-nowrap">DİJİTAL İKİZ</span>
         </a>
 
         <nav className="hidden lg:flex items-center gap-1">
