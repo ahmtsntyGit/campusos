@@ -111,19 +111,33 @@ export default function App() {
 
   const toggleSpot = () => {
     if (!selected) return
-    if (selected.status === 'free') {
-      updateSpot(selected.id, { status: selected.zone === 'EV' ? 'ev' : 'full', plate: '06 YENİ 2026' })
-      showToast(`${selected.id} Peronu Dolu`, 'Sensör araç girişini algıladı, harita güncellendi.')
+    if (selected.status === 'reserved') {
+      updateSpot(selected.id, { status: 'free', plate: null, reservedBy: null })
+      showToast(`${selected.id} Rezervasyonu İptal Edildi`, `${selected.reservedBy} dairesinin rezervasyonu kaldırıldı, peron yeniden müsait.`)
+    } else if (selected.status === 'free') {
+      const ev = selected.zone === 'EV'
+      updateSpot(selected.id, { status: ev ? 'ev' : 'full', plate: '06 YENİ 2026' })
+      showToast(
+        ev ? `${selected.id} Şarj Başladı` : `${selected.id} Peronu Dolu`,
+        ev ? 'Araç şarj istasyonuna bağlandı.' : 'Sensör araç girişini algıladı, harita güncellendi.',
+      )
     } else {
       updateSpot(selected.id, { status: 'free', plate: null })
       showToast(`${selected.id} Peronu Boşaldı`, 'Peron diğer sürücüler için yeşil (müsait) olarak işaretlendi.')
     }
   }
 
-  const reserveSpot = () => {
-    if (!selected || selected.status !== 'free') return
-    updateSpot(selected.id, { status: 'ev', plate: 'REZERVE (15dk)' })
-    showToast(`${selected.id} Rezerve Edildi`, 'Sürücü otoparka yönlendirildi, nizamiyede dur-kalk emisyonu önlendi.')
+  // Daire numarası + kayıtlı telefon ile doğrulanmış rezervasyon
+  const reserveSpot = (flatId) => {
+    if (!selected || selected.status !== 'free' || selected.zone === 'EV') return
+    // Her dairenin tek rezervasyon hakkı vardır
+    const existing = spots.find((s) => s.status === 'reserved' && s.reservedBy === flatId)
+    if (existing) {
+      showToast('Rezervasyon Hakkı Dolu', `${flatId} dairesi zaten ${existing.id} peronunu rezerve etti.`)
+      return
+    }
+    updateSpot(selected.id, { status: 'reserved', plate: null, reservedBy: flatId })
+    showToast(`${selected.id} Rezerve Edildi`, `${flatId} dairesi adına 15 dakika tutuluyor; sürücü otoparka yönlendirildi.`)
   }
 
   const findNearest = () => {

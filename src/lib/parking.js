@@ -1,5 +1,7 @@
 // Akıllı site otoparkı veri modeli
 // 60 daire × 1,1 araç ≈ 66 site aracı → 3 blok × 22 peron + 6 EV şarj = 72 peron
+// Peron durumları: free (boş) • full (dolu) • ev (şarj istasyonunda şarjda) • reserved (daire adına rezerve)
+import { FLATS, floorLabel } from './simulation.js'
 const SAMPLE_PLATES = ['06 AB 342', '34 KL 108', '06 RT 991', '35 MN 404', '06 FY 019', '16 TV 772', '06 HS 512', '34 EC 883']
 
 export const ZONES = [
@@ -49,10 +51,11 @@ export function createParkingSpots() {
   return spots
 }
 
-// Senaryodaki doluluk oranına göre deterministik dağılım
+// Senaryodaki doluluk oranına göre deterministik dağılım (rezervasyonlar korunur)
 export function syncSpotsWithRatio(spots, fullRatio) {
   const n = SPOTS_PER_BLOCK * BLOCK_ZONES.length
   return spots.map((spot, idx) => {
+    if (spot.status === 'reserved') return spot
     if (spot.zone === 'EV') {
       const ev = idx % 2 === 0 && fullRatio > 0.5
       return { ...spot, status: ev ? 'ev' : 'free', plate: ev ? '06 ZERO 01' : null }
@@ -64,13 +67,33 @@ export function syncSpotsWithRatio(spots, fullRatio) {
   })
 }
 
+/* ------------------------------------------------------------------ */
+/* Dairelerin kayıtlı telefon numaraları (rezervasyon doğrulaması)     */
+/* ------------------------------------------------------------------ */
+// +90 sonrası 10 hane: 530 0{blok 1-3}0 10{daire 01-20}  →  A-10 = 530 010 1010, C-05 = 530 030 1005
+export const PHONE_DIGITS = 10
+const BLOCK_DIGIT = { A: 1, B: 2, C: 3 }
+export const phoneOfFlat = (flat) => `5300${BLOCK_DIGIT[flat.block]}010${String(flat.no).padStart(2, '0')}`
+
+const FLAT_BY_PHONE = new Map(FLATS.map((f) => [phoneOfFlat(f), f]))
+export const FLAT_BY_ID = new Map(FLATS.map((f) => [f.id, f]))
+export const findFlatByPhone = (digits) => FLAT_BY_PHONE.get(digits) ?? null
+
+// "5300101010" → "530 010 1010"
+export function formatPhone(digits) {
+  const d = digits.slice(0, PHONE_DIGITS)
+  return [d.slice(0, 3), d.slice(3, 6), d.slice(6)].filter(Boolean).join(' ')
+}
+
+export const flatLabel = (flat) => `${flat.block} Blok • Daire ${String(flat.no).padStart(2, '0')} (${floorLabel(flat.floor)})`
+
 export function countSpots(spots) {
-  const counts = { free: 0, full: 0, ev: 0 }
+  const counts = { free: 0, full: 0, ev: 0, reserved: 0 }
   spots.forEach((s) => counts[s.status]++)
   return {
     ...counts,
     total: spots.length,
-    occupancy: Math.round(((counts.full + counts.ev) / spots.length) * 100),
+    occupancy: Math.round(((counts.full + counts.ev + counts.reserved) / spots.length) * 100),
   }
 }
 
