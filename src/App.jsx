@@ -59,7 +59,10 @@ export default function App() {
     syncSpotsWithRatio(createParkingSpots(), SCENARIOS.A.parkingTargetFullRatio),
   )
   const [selectedId, setSelectedId] = useState('A-04')
-  const [zone, setZone] = useState('ALL')
+  // Telefonda 72 peronun tamamı yerine tek blok gösterilir (seçili peron paneli listenin hemen altında kalır)
+  const [zone, setZone] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches ? 'A' : 'ALL',
+  )
   const [onlyFree, setOnlyFree] = useState(false)
   const [toast, showToast] = useToast()
   useScrollingClass()
@@ -129,7 +132,7 @@ export default function App() {
       showToast('Tüm Peronlar Dolu', 'Lütfen bir peronu boşaltarak simülasyonu test edin.')
       return
     }
-    setZone('ALL')
+    setZone((z) => (z === 'ALL' ? 'ALL' : spot.zone))
     setSelectedId(spot.id)
     showToast(`En Yakın Boş Peron: ${spot.id}`, `Blok girişine sadece ${spot.distance} metre uzaklıkta.`)
   }

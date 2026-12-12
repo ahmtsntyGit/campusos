@@ -35,7 +35,7 @@ export default function DailyChart({ profile, season, currentHour }) {
 
   return (
     <section id="grafik" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 scroll-mt-20">
-      <Reveal className="apple-card p-6 sm:p-8">
+      <Reveal className="apple-card p-5 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-apple-blue mb-1">
@@ -60,7 +60,8 @@ export default function DailyChart({ profile, season, currentHour }) {
           </div>
         </div>
 
-        <div className="relative">
+        <div className="-mx-1 px-1 overflow-x-auto sm:overflow-visible">
+        <div className="relative min-w-[600px] sm:min-w-0">
           <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none" role="img" aria-label="Saatlik toplam elektrik yükü grafiği">
             {ticks.map((t) => (
               <g key={t}>
@@ -148,6 +149,8 @@ export default function DailyChart({ profile, season, currentHour }) {
             </div>
           )}
         </div>
+        </div>
+        <p className="sm:hidden mt-2 text-[11px] text-apple-subtext text-center">← Grafiği yana kaydırın →</p>
 
         <details className="mt-3 text-xs">
           <summary className="cursor-pointer text-apple-blue font-semibold">Tablo olarak göster</summary>

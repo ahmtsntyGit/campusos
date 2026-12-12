@@ -29,7 +29,7 @@ export default function ScenarioPanel({ scenarioKey, season, sim, residents, cus
         </motion.span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 bg-[#EFEFF4] p-1.5 rounded-2xl">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2.5 bg-[#EFEFF4] p-1.5 rounded-2xl">
         {SCENARIO_KEYS.map((k) => {
           const s = SCENARIOS[k]
           const selected = k === scenarioKey && !customMode
@@ -37,7 +37,7 @@ export default function ScenarioPanel({ scenarioKey, season, sim, residents, cus
             <button
               key={k}
               onClick={() => onScenario(k)}
-              className="relative flex items-center justify-between px-4 py-3 rounded-xl text-left transition-colors hover:bg-white/40"
+              className="relative flex items-start sm:items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl text-left transition-colors hover:bg-white/40"
             >
               {selected && (
                 <motion.span
@@ -50,7 +50,7 @@ export default function ScenarioPanel({ scenarioKey, season, sim, residents, cus
                 <div className="text-xs font-bold">{s.title}</div>
                 <div className="text-[11px] text-apple-subtext">{s.subtitle}</div>
               </div>
-              <span className={`relative w-2.5 h-2.5 rounded-full shrink-0 ${s.dot}`} />
+              <span className={`relative w-2.5 h-2.5 rounded-full shrink-0 mt-1 sm:mt-0 ${s.dot}`} />
             </button>
           )
         })}
@@ -106,7 +106,7 @@ export default function ScenarioPanel({ scenarioKey, season, sim, residents, cus
           />
           <div className="flex justify-between text-[10px] text-apple-subtext mt-1">
             <span>Boş (0)</span>
-            <span>Gündüz %25–30 (48–58)</span>
+            <span className="hidden sm:inline">Gündüz %25–30 (48–58)</span>
             <span>Akşam Tam Dolu (~192)</span>
           </div>
         </div>

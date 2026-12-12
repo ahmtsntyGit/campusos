@@ -34,10 +34,10 @@ function Counter({ label, value, color }) {
     blue: ['bg-blue-500/10 border-blue-500/20', 'bg-apple-blue', 'text-blue-800', 'text-apple-blue'],
   }[color]
   return (
-    <div className={`border px-4 py-2.5 rounded-2xl flex items-center gap-2.5 ${c[0]}`}>
-      <span className={`w-3 h-3 rounded-full ${c[1]}`} />
-      <div>
-        <div className={`text-[10px] font-semibold uppercase ${c[2]}`}>{label}</div>
+    <div className={`border px-3 sm:px-4 py-2.5 rounded-2xl flex items-center gap-2.5 ${c[0]}`}>
+      <span className={`w-3 h-3 rounded-full shrink-0 hidden sm:block ${c[1]}`} />
+      <div className="min-w-0">
+        <div className={`text-[9px] sm:text-[10px] font-semibold uppercase leading-tight ${c[2]}`}>{label}</div>
         <div className={`text-lg font-bold tabular-nums ${c[3]}`}>
           <AnimatedNumber value={value} />
         </div>
@@ -73,7 +73,7 @@ export default function ParkingSection({
 
   return (
     <section id="otopark" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 scroll-mt-20">
-      <Reveal className="apple-card p-6 sm:p-8">
+      <Reveal className="apple-card p-5 sm:p-8">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-black/5">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-apple-blue mb-1">
@@ -86,7 +86,7 @@ export default function ParkingSection({
               peronlara yönlendirir. Park yerlerine tıklayarak durumu değiştirebilirsiniz.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3">
             <Counter label="Boş Peron" value={counts.free} color="green" />
             <Counter label="Dolu Peron" value={counts.full} color="red" />
             <Counter label="EV Şarj / Rezerve" value={counts.ev} color="blue" />
@@ -94,12 +94,12 @@ export default function ParkingSection({
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 my-6">
-          <div className="flex flex-wrap items-center gap-2 bg-[#EFEFF4] p-1.5 rounded-2xl">
+          <div className="flex items-center gap-1 sm:gap-2 bg-[#EFEFF4] p-1.5 rounded-2xl overflow-x-auto [scrollbar-width:none]">
             {ZONES.map((z) => (
               <button
                 key={z.key}
                 onClick={() => onZone(z.key)}
-                className={`relative px-4 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1 ${
+                className={`relative px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors flex items-center gap-1 ${
                   zone === z.key ? 'text-apple-text' : 'text-apple-subtext hover:text-apple-text'
                 }`}
               >
@@ -138,7 +138,7 @@ export default function ParkingSection({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-8 bg-apple-bg p-4 sm:p-6 rounded-3xl border border-black/5">
+          <div className="lg:col-span-8 bg-apple-bg p-3 sm:p-6 rounded-3xl border border-black/5">
             <div className="flex items-center justify-between gap-3 mb-4">
               <span className="text-xs font-semibold text-apple-subtext flex items-center gap-1.5">
                 <Radio className="w-3.5 h-3.5 text-apple-green" />
@@ -150,7 +150,7 @@ export default function ParkingSection({
             </div>
 
             {/* layout: filtre değişince peronlar yerlerine kayarak geçer */}
-            <motion.div layout className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2 min-h-20">
+            <motion.div layout className="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-8 gap-1.5 sm:gap-2 min-h-20">
               <AnimatePresence mode="popLayout">
                 {visible.map((spot) => {
                   const s = STATUS[spot.status]
@@ -166,17 +166,17 @@ export default function ParkingSection({
                       whileTap={{ scale: 0.95 }}
                       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                       onClick={() => onSelect(spot.id)}
-                      className={`p-2 rounded-xl border transition-colors flex flex-col justify-between text-left h-16 ${s.tile} ${
+                      className={`p-1.5 sm:p-2 rounded-xl border transition-colors flex flex-col justify-between text-left h-14 sm:h-16 ${s.tile} ${
                         isSel ? 'ring-2 ring-apple-text shadow-md' : ''
                       }`}
                     >
                       <div className="flex items-center justify-between w-full">
-                        <span className="text-xs font-extrabold tracking-tight">{spot.id}</span>
-                        <span className={`w-2 h-2 rounded-full ${s.dot}`} />
+                        <span className="text-[11px] sm:text-xs font-extrabold tracking-tight whitespace-nowrap">{spot.id}</span>
+                        <span className={`w-2 h-2 rounded-full shrink-0 ${s.dot}`} />
                       </div>
                       <div className="mt-1">
                         <div className="text-[10px] font-bold uppercase tracking-wider opacity-85">{s.label}</div>
-                        <div className="text-[9px] truncate opacity-70">{spot.plate || 'Müsait'}</div>
+                        <div className="text-[9px] truncate opacity-70 hidden sm:block">{spot.plate || 'Müsait'}</div>
                       </div>
                     </motion.button>
                   )
@@ -189,7 +189,7 @@ export default function ParkingSection({
           </div>
 
           {/* Seçili peron paneli */}
-          <div className="lg:col-span-4 bg-white p-6 rounded-3xl border border-black/5 shadow-apple flex flex-col justify-between">
+          <div className="lg:col-span-4 bg-white p-4 sm:p-6 rounded-3xl border border-black/5 shadow-apple flex flex-col justify-between">
             <AnimatePresence mode="wait">
               <motion.div
                 key={selected.id + selected.status}

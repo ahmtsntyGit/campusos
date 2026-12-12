@@ -221,7 +221,7 @@ function Showcase({ sim }) {
             </h2>
           </motion.div>
 
-          <div className="flex flex-wrap items-center gap-px rounded-sm overflow-hidden border border-white/15 self-start lg:self-end">
+          <div className="grid grid-cols-4 sm:flex items-center gap-px rounded-sm overflow-hidden border border-white/15 w-full sm:w-auto self-start lg:self-end">
             {Object.entries(VIEWS).map(([key, item]) => {
               const Icon = item.icon
               const active = key === view
@@ -230,7 +230,7 @@ function Showcase({ sim }) {
                   key={key}
                   onClick={() => setView(key)}
                   aria-pressed={active}
-                  className={`relative h-9 px-3.5 inline-flex items-center gap-2 font-mono text-[10.5px] tracking-[0.1em] transition-colors ${
+                  className={`relative h-9 px-2 sm:px-3.5 inline-flex items-center justify-center gap-2 font-mono text-[10px] sm:text-[10.5px] tracking-[0.06em] sm:tracking-[0.1em] whitespace-nowrap transition-colors ${
                     active ? 'text-black' : 'text-white/60 hover:text-white'
                   }`}
                 >
@@ -241,7 +241,7 @@ function Showcase({ sim }) {
                       transition={{ type: 'spring', stiffness: 420, damping: 36 }}
                     />
                   )}
-                  <Icon className="relative w-3.5 h-3.5" />
+                  <Icon className="relative w-3.5 h-3.5 hidden sm:block" />
                   <span className="relative">{item.label}</span>
                 </button>
               )
@@ -254,7 +254,7 @@ function Showcase({ sim }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 1, ease: EASE }}
-          className="group relative rounded-md overflow-hidden border border-white/10 bg-neutral-900 aspect-[16/10] sm:aspect-[16/9]"
+          className="group relative rounded-md overflow-hidden border border-white/10 bg-neutral-900 aspect-[4/3] sm:aspect-[16/9]"
         >
           <AnimatePresence mode="sync">
             <motion.img

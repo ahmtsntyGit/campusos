@@ -54,6 +54,7 @@ const FLOORS_TOP_DOWN = Array.from({ length: SITE.floors }, (_, i) => SITE.floor
 
 export default function BlockView({ sim }) {
   const [selectedId, setSelectedId] = useState('A-01')
+  const [mobileBlock, setMobileBlock] = useState('A') // telefonda tek blok gösterilir
   const selected = sim.flats.find((f) => f.id === selectedId) ?? sim.flats[0]
   const sm = FLAT_MODES[selected.mode]
   const SelIcon = sm.icon
@@ -61,7 +62,7 @@ export default function BlockView({ sim }) {
 
   return (
     <section id="bloklar" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 scroll-mt-20">
-      <Reveal className="apple-card p-6 sm:p-8">
+      <Reveal className="apple-card p-5 sm:p-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-apple-blue mb-1">
@@ -89,11 +90,27 @@ export default function BlockView({ sim }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {/* Telefon: blok seçici */}
+            <div className="sm:hidden grid grid-cols-3 gap-1.5 bg-[#EFEFF4] p-1 rounded-xl" role="tablist" aria-label="Blok seçimi">
+              {SITE.blocks.map((b) => (
+                <button
+                  key={b}
+                  role="tab"
+                  aria-selected={mobileBlock === b}
+                  onClick={() => setMobileBlock(b)}
+                  className={`py-2 rounded-lg text-xs font-bold transition-colors ${
+                    mobileBlock === b ? 'bg-white shadow-sm text-apple-text' : 'text-apple-subtext'
+                  }`}
+                >
+                  {b} Blok
+                </button>
+              ))}
+            </div>
             {SITE.blocks.map((b) => {
               const flats = sim.flats.filter((f) => f.block === b)
               const res = flats.reduce((s, f) => s + f.occupants, 0)
               return (
-                <div key={b} className="bg-apple-bg rounded-3xl border border-black/5 p-3">
+                <div key={b} className={`bg-apple-bg rounded-3xl border border-black/5 p-3 ${b === mobileBlock ? '' : 'hidden sm:block'}`}>
                   <div className="flex items-center justify-between px-1 mb-2">
                     <span className="text-sm font-extrabold">{b} BLOK</span>
                     <span className="text-[11px] text-apple-subtext tabular-nums">
@@ -142,7 +159,7 @@ export default function BlockView({ sim }) {
             })}
           </div>
 
-          <div className="lg:col-span-4 bg-white p-6 rounded-3xl border border-black/5 shadow-apple">
+          <div className="lg:col-span-4 bg-white p-4 sm:p-6 rounded-3xl border border-black/5 shadow-apple">
             <AnimatePresence mode="wait">
               <motion.div
                 key={selected.id + selected.mode}

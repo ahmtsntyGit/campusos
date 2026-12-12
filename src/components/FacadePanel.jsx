@@ -40,13 +40,13 @@ export default function FacadePanel({ sim, onFreeCooling }) {
   const d = DECISION[sim.siteMode]
 
   return (
-    <Reveal delay={0.1} className="lg:col-span-5 apple-card p-6 sm:p-8 flex flex-col justify-between">
+    <Reveal delay={0.1} className="lg:col-span-5 apple-card p-5 sm:p-8 flex flex-col justify-between">
       <div>
-        <div className="flex items-center justify-between mb-2">
+        <div className="flex items-start justify-between gap-2 mb-2">
           <span className="text-xs font-semibold text-apple-orange uppercase tracking-wider">
             Makine Müh. • Hibrit Termal Konfor
           </span>
-          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-black/5">60 Split Klima</span>
+          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-black/5 whitespace-nowrap shrink-0">60 Split Klima</span>
         </div>
         <h3 className="text-xl font-bold mb-1">Klima vs. Doğal Havalandırma Kararı</h3>
         <p className="text-xs text-apple-subtext mb-4">
@@ -155,7 +155,7 @@ function Line({ label, children, green, strong }) {
     <div className={`flex items-center justify-between gap-3 ${strong ? 'pt-2 border-t border-black/5' : ''}`}>
       <span className={strong ? 'font-semibold' : 'text-apple-subtext'}>{label}:</span>
       <span
-        className={`tabular-nums ${strong ? 'text-sm font-extrabold text-apple-orange' : 'font-bold'} ${
+        className={`tabular-nums whitespace-nowrap shrink-0 ${strong ? 'text-sm font-extrabold text-apple-orange' : 'font-bold'} ${
           green ? 'text-apple-green' : ''
         }`}
       >

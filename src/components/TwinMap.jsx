@@ -43,7 +43,7 @@ export default function TwinMap({ sim, counts, onParkingClick }) {
   const inView = useInView(mapRef)
 
   return (
-    <Reveal className="lg:col-span-7 apple-card p-6 sm:p-8 flex flex-col justify-between">
+    <Reveal className="lg:col-span-7 apple-card p-5 sm:p-8 flex flex-col justify-between">
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
@@ -61,9 +61,9 @@ export default function TwinMap({ sim, counts, onParkingClick }) {
 
         <div
           ref={mapRef}
-          className="relative bg-[#F2F2F7] rounded-3xl p-4 border border-black/5 overflow-hidden"
+          className="relative bg-[#F2F2F7] rounded-3xl p-2 sm:p-4 border border-black/5 overflow-x-auto sm:overflow-hidden"
         >
-          <svg viewBox="0 0 700 380" className="w-full h-auto select-none" role="img" aria-label="Site ulaşım ve nizamiye darboğaz haritası">
+          <svg viewBox="0 0 700 380" className="w-full min-w-[620px] sm:min-w-0 h-auto select-none" role="img" aria-label="Site ulaşım ve nizamiye darboğaz haritası">
             <defs>
               <pattern id="twinGrid" width="35" height="35" patternUnits="userSpaceOnUse">
                 <path d="M 35 0 L 0 0 0 35" fill="none" stroke="rgba(0,0,0,0.04)" strokeWidth="1" />
@@ -190,6 +190,7 @@ export default function TwinMap({ sim, counts, onParkingClick }) {
             </text>
           </svg>
         </div>
+        <p className="sm:hidden mt-2 text-[11px] text-apple-subtext text-center">← Haritayı yana kaydırın →</p>
       </div>
 
       <div className="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-black/5 text-xs">
